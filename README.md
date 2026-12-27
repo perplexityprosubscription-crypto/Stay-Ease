@@ -1,5 +1,7 @@
 # StayEase — MERN Hotel Booking Demo
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/perplexityprosubscription-crypto/Stay-Ease)
+
 A full-stack hotel discovery and booking demo built with MongoDB, Express, React, and Node.js.
 
 ## Features
