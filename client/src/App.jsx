@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from "react"; import axios from "axios"; import {Search,MapPin,Star,CalendarDays,Users,ArrowRight,LogOut,Hotel as HotelIcon,CheckCircle} from "lucide-react";
-const API=import.meta.env.VITE_API_URL||"http://localhost:5000/api";
+const API_BASE=(import.meta.env.VITE_API_URL||"http://localhost:5000").replace(/\/$/,""); const API=API_BASE.endsWith("/api")?API_BASE:`${API_BASE}/api`;
 export default function App(){const [hotels,setHotels]=useState([]),[city,setCity]=useState(""),[loading,setLoading]=useState(true),[selected,setSelected]=useState(null),[user,setUser]=useState(()=>JSON.parse(localStorage.getItem("stayUser")||"null")),[token,setToken]=useState(localStorage.getItem("stayToken")||""),[modal,setModal]=useState(""),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[name,setName]=useState(""),[checkIn,setCheckIn]=useState(""),[checkOut,setCheckOut]=useState(""),[guests,setGuests]=useState(2),[notice,setNotice]=useState(""),[bookings,setBookings]=useState([]);
 const headers={headers:{Authorization:"Bearer "+token}};
 const load=async()=>{setLoading(true);try{const r=await axios.get(API+"/hotels",{params:city?{city}:{}});setHotels(r.data);}catch{setNotice("Could not connect to the API. Start the server and MongoDB, then refresh.");}finally{setLoading(false);}};
