@@ -25,7 +25,7 @@ This repository includes a root-level `render.yaml` Blueprint for the frontend a
 1. Push this repository to GitHub (branch `main`).
 2. Sign in to Render and choose **New → Blueprint**.
 3. Connect `perplexityprosubscription-crypto/Stay-Ease` and deploy the Blueprint from `render.yaml`.
-4. When prompted, provide `MONGO_URI` from your MongoDB Atlas cluster. Render generates `JWT_SECRET` automatically. The frontend's API URL and the API's allowed frontend origin are linked automatically by the Blueprint.
+4. When prompted, provide `MONGO_URI` from your MongoDB Atlas cluster. Render generates `JWT_SECRET` automatically. The frontend's API URL is linked automatically by the Blueprint. The API permits Render-hosted frontend origins; set `CLIENT_URL` on the API only if you later use a custom domain.
 5. Create the initial demo listings once: open the API service's Shell and run `npm run seed` from its service directory. The seed script replaces the current hotel collection, so do not run it again after adding real listings.
 
 Render builds the React app from `client` and runs the Express API from `server`. The API health endpoint is `/api/health`.
