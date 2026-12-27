@@ -6,7 +6,12 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 dotenv.config();
 const app = express();
-app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
+const allowedOrigins = new Set((process.env.CLIENT_URL || "http://localhost:5173").split(",").map((value) => value.trim()).filter(Boolean));
+app.use(cors({ origin: (origin, callback) => {
+  const isRenderFrontend = process.env.RENDER && /^https:\/\/[a-z0-9-]+\.onrender\.com$/.test(origin || "");
+  if (!origin || allowedOrigins.has(origin) || isRenderFrontend) return callback(null, true);
+  return callback(new Error("Origin is not allowed by CORS"));
+} }));
 app.use(express.json());
 const User = mongoose.model("User", new mongoose.Schema({ name:String, email:{type:String,unique:true}, password:String, role:{type:String,default:"user"} }, {timestamps:true}));
 const Hotel = mongoose.model("Hotel", new mongoose.Schema({ name:String, city:String, country:{type:String,default:"India"}, description:String, image:String, price:Number, rating:{type:Number,default:4.5}, amenities:[String], rooms:{type:Number,default:10} }, {timestamps:true}));
